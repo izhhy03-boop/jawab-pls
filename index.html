@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>💌 Game For You</title>
+
+<style>
+  body {
+    font-family: Arial;
+    background: linear-gradient(135deg, #ffb6c1, #ffe4e1);
+    text-align: center;
+    padding-top: 80px;
+  }
+
+  .box {
+    background: white;
+    width: 350px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  }
+
+  button {
+    padding: 10px 15px;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+  }
+
+  #yes {
+    background: #ff69b4;
+    color: white;
+  }
+
+  #no {
+    background: #ccc;
+  }
+
+  #msg {
+    margin-top: 15px;
+    font-weight: bold;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2 id="title">Hi you 👋</h2>
+  <p id="question">Sebelum kita mula, ready?</p>
+
+  <div id="buttons">
+    <button id="yes" onclick="next()">Yes</button>
+    <button id="no" onmouseover="runAway()">No</button>
+  </div>
+
+  <p id="msg"></p>
+</div>
+
+<script>
+
+let step = 0;
+
+const questions = [
+  "Adakah saya seorang yang annoying? 🤔",
+  "Adakah awak suka berbual dengan saya? 😊",
+  "Bila saya mesej, awak rasa happy tak? 😳",
+  "Siapa yang selalu mulakan chat dulu? 😂",
+  "Pernah tak awak tunggu mesej saya? 👀",
+  "Kalau saya hilang seminggu, awak perasan tak? 🥺",
+  "Kalau kita keluar makan, okay tak? 🍜❤️",
+  "Kalau saya belanja kopi, nak ikut tak? ☕",
+  "Awak rasa kita serasi tak? 😳",
+  "Jujur sikit… awak suka saya tak? 🫣❤️",
+  "FINAL BOSS: Will you go on a date with me? 🥺🌹"
+];
+
+function next() {
+  step++;
+
+  if (step < questions.length) {
+    document.getElementById("title").innerText = "Soalan " + (step + 1);
+    document.getElementById("question").innerText = questions[step];
+  }
+
+  else {
+    document.body.innerHTML = `
+      <div class="box">
+        <h1>🎉 YAYYYYYY ❤️🥰</h1>
+        <p>Tahniah!</p>
+        <p>Awak baru sahaja bersetuju untuk keluar dating 😌🌹</p>
+        <p><b>Screenshot ni sebagai bukti 😆</b></p>
+      </div>
+    `;
+  }
+}
+
+function runAway() {
+  let btn = document.getElementById("no");
+
+  btn.style.position = "absolute";
+  btn.style.left = Math.random() * 300 + "px";
+  btn.style.top = Math.random() * 300 + "px";
+}
+
+</script>
+
+</body>
+</html>
